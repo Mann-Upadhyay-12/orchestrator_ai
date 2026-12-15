@@ -1,0 +1,23 @@
+{
+  "fridge": {
+    "items": [
+      {
+        "milk": {
+          "expires": "yesterday"
+        }
+      },
+      {
+        "pickle_jar": [
+          "pickle_1",
+          "pickle_2",
+          {
+            "pickle_3": {
+              "sentience": true
+            }
+          }
+        ]
+      }
+    ],
+    "light_on": false
+  }
+}

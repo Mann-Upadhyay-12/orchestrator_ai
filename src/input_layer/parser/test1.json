@@ -1,0 +1,152 @@
+{
+  "request_id": "orch_test_9981",
+  "session": {
+    "agent": "autonomous_executor_v2",
+    "mode": "parallel",
+    "priority": "high",
+    "retry_policy": {
+      "max_retries": 3,
+      "backoff": "exponential"
+    }
+  },
+
+  "environment": {
+    "os": "linux",
+    "shell": "/bin/bash",
+    "cwd": "/home/test/lab",
+    "network_access": true,
+    "sandbox": false
+  },
+
+  "thoughts": [
+    "Need to verify file permissions",
+    "Need to inspect running processes",
+    "Potential race condition if cleanup starts early",
+    "bonjour human"
+  ],
+
+  "commands": [
+    {
+      "id": "cmd_01",
+      "type": "shell",
+      "async": true,
+      "command": "ls -lah ./ && tree -L 2",
+      "timeout_sec": 10,
+      "on_failure": "continue"
+    },
+
+    {
+      "id": "cmd_02",
+      "type": "shell",
+      "async": true,
+      "command": "ps aux | grep python",
+      "timeout_sec": 5,
+      "parse_as": "table"
+    },
+
+    {
+      "id": "cmd_03",
+      "type": "shell",
+      "async": false,
+      "depends_on": ["cmd_01"],
+      "command": "find . -type f | wc -l",
+      "expected_output": {
+        "type": "integer",
+        "min": 1
+      }
+    },
+
+    {
+      "id": "cmd_04",
+      "type": "http",
+      "method": "GET",
+      "url": "http://localhost:8080/health",
+      "headers": {
+        "Authorization": "Bearer {{TOKEN}}"
+      },
+      "retry": true,
+      "timeout_sec": 3
+    },
+
+    {
+      "id": "cmd_05",
+      "type": "shell",
+      "async": true,
+      "command": "cat /proc/meminfo | head -20",
+      "stream_output": true
+    },
+
+    {
+      "id": "cmd_06",
+      "type": "python",
+      "async": false,
+      "code": "import random; print({'cpu_load_prediction': random.randint(1,100)})",
+      "capture_stdout": true
+    },
+
+    {
+      "id": "cmd_07",
+      "type": "shell",
+      "async": true,
+      "dangerous": true,
+      "requires_confirmation": true,
+      "command": "rm -rf ./temp/cache/*"
+    }
+  ],
+
+  "artifacts": [
+    {
+      "name": "system_snapshot",
+      "save_to": "./artifacts/snapshot.json",
+      "format": "json"
+    },
+    {
+      "name": "process_dump",
+      "save_to": "./artifacts/proc.txt",
+      "compression": "gzip"
+    }
+  ],
+
+  "events": [
+    {
+      "event": "on_start",
+      "emit": [
+        "telemetry.session.begin",
+        "ui.spinner.show"
+      ]
+    },
+    {
+      "event": "on_failure",
+      "emit": [
+        "alert.slack.devops",
+        "telemetry.command.failed"
+      ]
+    }
+  ],
+
+  "llm_metadata": {
+    "model": "gpt-orchestrator-x",
+    "temperature": 0.2,
+    "hallucination_risk": "medium",
+    "confidence": 0.83
+  },
+
+  "security": {
+    "redact_patterns": [
+      "Bearer .*",
+      "password=.*",
+      "AKIA[0-9A-Z]+"
+    ],
+    "allow_network_domains": [
+      "localhost",
+      "internal.api"
+    ]
+  },
+
+  "final_instruction": {
+    "aggregate_results": true,
+    "summarize_failures": true,
+    "generate_markdown_report": true,
+    "notify_when_done": false
+  }
+}

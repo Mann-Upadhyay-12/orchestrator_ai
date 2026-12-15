@@ -1,0 +1,23 @@
+{
+  "npc_dialogue_tree": {
+    "hello": {
+      "response": "bonjour 👁️",
+      "options": [
+        {
+          "ask_about_quest": {
+            "response": "there is no quest"
+          }
+        },
+        {
+          "leave": {
+            "response": {
+              "response": {
+                "response": "you cannot leave"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

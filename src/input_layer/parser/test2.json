@@ -1,0 +1,23 @@
+{
+  "timeline": [
+    {
+      "year": 2026,
+      "event": "everything_normal"
+    },
+    {
+      "year": 2027,
+      "event": [
+        "fish_learned_javascript",
+        {
+          "consequences": [
+            "economic_growth",
+            "terror"
+          ]
+        }
+      ]
+    }
+  ],
+  "approved_by": {
+    "committee": []
+  }
+}

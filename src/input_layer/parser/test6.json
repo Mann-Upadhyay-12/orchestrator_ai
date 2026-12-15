@@ -1,0 +1,22 @@
+{
+  "machine": {
+    "status": "running",
+    "thoughts": [
+      "why am i alive",
+      {
+        "panic_level": 9000,
+        "logs": [
+          "beep",
+          "boop",
+          {
+            "ERROR": {
+              "ERROR": {
+                "ERROR": "stack overflow emotionally"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
